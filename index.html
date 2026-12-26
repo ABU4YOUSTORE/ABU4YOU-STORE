@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABU4YOU STORE - Top Up Game Termurah</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Poppins',sans-serif;background:#0a0a0a}
+.game-card.active{border:2px solid #f97316 !important;box-shadow:0 0 20px rgba(249,115,22,.5)}
+.nominal-card.active{border:2px solid #f97316 !important;background:#1e1005}
+</style>
+</head>
+<body class="text-white">
+
+<header class="sticky top-0 z-50 bg-black/95 backdrop-blur border-b border-orange-500/20">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg flex items-center justify-center font-black text-xl italic">A</div>
+      <div class="leading-none"><p class="font-black text-lg">ABU<span class="text-orange-500">4YOU</span></p><p class="text-[10px] tracking-[4px] text-gray-400">STORE</p></div>
+    </div>
+    <a href="https://wa.me/6285707381136" class="bg-green-500 text-sm font-bold px-4 py-2 rounded-full">💬 Chat Admin</a>
+  </div>
+</header>
+
+<div class="max-w-5xl mx-auto px-4 mt-3">
+  <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 p-5">
+    <span class="bg-black text-white text-[11px] font-bold px-2 py-1 rounded-md">⚡ PROMO</span>
+    <h1 class="text-3xl font-black italic mt-2 leading-none">TOP UP GAME</h1>
+    <span class="bg-white text-black font-black px-3 py-1 rounded-md inline-block mt-2">⏰ PROSES 1 MENIT</span>
+    <p class="text-sm mt-2 text-white/90">Cepat • Aman • Terpercaya</p>
+    <div class="absolute right-3 top-1/2 -translate-y-1/2 text-6xl hidden sm:block">💎</div>
+  </div>
+  <div class="grid grid-cols-4 text-center text-[11px] py-3 text-gray-300">
+    <div>🛡️ Aman &<br>Terpercaya</div><div>⚡ Proses Cepat</div><div>🎧 Support 24/7</div><div>💰 Harga Termurah</div>
+  </div>
+</div>
+
+<div class="max-w-5xl mx-auto px-4 pb-24">
+  <div class="flex justify-between items-center mt-2">
+    <h2 class="font-black text-lg"><span class="bg-orange-500 text-white px-2 py-1 rounded-lg mr-1">🎮 1</span> Pilih Game</h2>
+    <a href="#" class="text-orange-400 text-sm">Lihat Semua ›</a>
+  </div>
+  <div id="gameList" class="grid grid-cols-4 gap-2 mt-3"></div>
+
+  <div class="flex justify-between items-center mt-6">
+    <h2 class="font-black text-lg"><span class="bg-orange-500 text-white px-2 py-1 rounded-lg mr-1">💎 2</span> Pilih Nominal</h2>
+    <span class="border border-orange-500/40 text-orange-400 text-xs px-2 py-1 rounded-full">Diskon s.d. 25% 🔥</span>
+  </div>
+  <div id="nominalList" class="grid grid-cols-2 gap-2 mt-3"></div>
+
+  <h2 class="font-black text-lg mt-6"><span class="bg-orange-500 text-white px-2 py-1 rounded-lg mr-1">👤 3</span> Data Akun</h2>
+  <div class="mt-3 space-y-3">
+    <div>
+      <label class="text-sm">User ID <span class="text-red-500">*</span></label>
+      <input id="userId" type="text" placeholder="Contoh: 123456789" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 mt-1 outline-none focus:border-orange-500">
+    </div>
+    <div>
+      <label class="text-sm">Server / Zone (Opsional)</label>
+      <input id="server" type="text" placeholder="Contoh: 1234 (Asia)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 mt-1 outline-none focus:border-orange-500">
+    </div>
+    <div>
+      <label class="text-sm">Nomor WhatsApp <span class="text-red-500">*</span></label>
+      <input id="waPembeli" type="tel" placeholder="Contoh: 081234567890" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 mt-1 outline-none focus:border-orange-500">
+    </div>
+  </div>
+
+  <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 mt-4 flex justify-between items-center">
+    <div><p class="font-bold">Total Bayar</p><p id="pilihan" class="text-xs text-gray-400">86 Diamond - Mobile Legends</p></div>
+    <p id="totalHarga" class="text-orange-500 font-black text-2xl">Rp 19.000</p>
+  </div>
+
+  <button onclick="orderWA()" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 font-black text-lg py-4 rounded-2xl mt-3 shadow-lg shadow-orange-500/30 active:scale-95 transition">💬 BAYAR SEKARANG VIA WA ➔</button>
+  <p class="text-center text-xs text-gray-400 mt-2">🟢 Pembayaran aman via WhatsApp<br>Proses otomatis setelah konfirmasi pembayaran.</p>
+</div>
+
+<div class="fixed bottom-0 left-0 right-0 bg-black border-t border-zinc-800 z-50">
+  <div class="max-w-5xl mx-auto grid grid-cols-4 text-center text-[11px] py-2">
+    <div class="text-orange-500 font-bold">🏠<br>Beranda</div><div class="text-gray-400">🎮<br>Game</div><div class="text-gray-400">🛒<br>Riwayat</div><div class="text-gray-400">👤<br>Akun</div>
+  </div>
+</div>
+
+<script>
+const games=[
+{id:'ff',nama:'Free Fire',sub:'Top Up Diamond',img:'https://gameket.vercel.app/images/banner.png',harga:[{n:'70 Diamond',p:11000,coret:'Rp 14.000',label:'-18%'},{n:'140 Diamond',p:21000,coret:'Rp 26.000',label:'-18%'},{n:'355 Diamond',p:52000,coret:'Rp 65.000',label:'-20%'},{n:'720 Diamond',p:105000,coret:'Rp 130.000',label:'POPULER'}]},
+{id:'ml',nama:'Mobile Legends',sub:'Top Up Diamond',img:'https://www.kazukiofficialstore.com/assets/social/kzo-store-diamonds-1280.jpg',harga:[{n:'86 Diamond',p:19000,coret:'Rp 23.000',label:'-18%'},{n:'172 Diamond',p:38000,coret:'Rp 46.000',label:'-18%'},{n:'257 Diamond',p:57000,coret:'Rp 71.000',label:'-20%'},{n:'344 Diamond',p:76000,coret:'Rp 95.000',label:'POPULER'},{n:'706 Diamond',p:155000,coret:'Rp 199.000',label:'-22%'},{n:'1055 Diamond',p:231000,coret:'Rp 308.000',label:'BEST VALUE'}]},
+{id:'pubg',nama:'PUBG Mobile',sub:'UC Instant',img:'https://images.unsplash.com/photo-1552820728-b15a04a24f26?w=400&h=500&fit=crop',harga:[{n:'60 UC',p:14000,coret:'Rp 17.000',label:'-18%'},{n:'325 UC',p:73000,coret:'Rp 89.000',label:'-18%'},{n:'660 UC',p:145000,coret:'Rp 179.000',label:'POPULER'}]},
+{id:'gi',nama:'Genshin Impact',sub:'Top Up Genesis',img:'https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400&h=500&fit=crop',harga:[{n:'60 Genesis',p:15000,coret:'Rp 18.000',label:'-18%'},{n:'330 Genesis',p:75000,coret:'Rp 92.000',label:'POPULER'},{n:'1090 Genesis',p:235000,coret:'Rp 290.000',label:'BEST VALUE'}]},
+];
+let selectedGame=games[1], selectedNominal=games[1].harga[0];
+function renderGame(){
+  document.getElementById('gameList').innerHTML=games.map((g,i)=>`
+  <button onclick="pilihGame(${i})" class="game-card ${g.id===selectedGame.id?'active':''} bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden text-left relative">
+    ${g.id===selectedGame.id?'<span class="absolute top-1 right-1 bg-orange-500 w-5 h-5 rounded-full text-[10px] flex items-center justify-center z-10">✓</span>':''}
+    <img src="${g.img}" class="w-full h-20 object-cover">
+    <div class="p-2"><p class="font-bold text-[13px] leading-tight">${g.nama}</p><p class="text-[10px] text-gray-400">${g.sub}</p></div>
+  </button>`).join('');
+}
+function renderNominal(){
+  document.getElementById('nominalList').innerHTML=selectedGame.harga.map((h,i)=>`
+  <button onclick="pilihNominal(${i})" class="nominal-card ${h.n===selectedNominal.n?'active':''} bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-left relative overflow-hidden">
+    ${h.label?`<span class="absolute top-0 right-0 bg-red-600 text-[10px] font-bold px-2 py-0.5 rounded-bl-lg">${h.label}</span>`:''}
+    <div class="flex items-center gap-2"><span class="text-2xl">💎</span><div><p class="font-black text-lg leading-none">${h.n.split(' ')[0]} <span class="text-xs font-normal text-gray-400">${h.n.split(' ')[1]||''}</span></p></div></div>
+    <p class="text-orange-500 font-black mt-1">Rp ${h.p.toLocaleString('id-ID')} <span class="text-gray-500 line-through text-xs font-normal">${h.coret||''}</span></p>
+  </button>`).join('');
+  updateTotal();
+}
+function pilihGame(i){selectedGame=games[i];selectedNominal=games[i].harga[0];renderGame();renderNominal();}
+function pilihNominal(i){selectedNominal=selectedGame.harga[i];renderNominal();}
+function updateTotal(){document.getElementById('totalHarga').innerText='Rp '+selectedNominal.p.toLocaleString('id-ID');document.getElementById('pilihan').innerText=`${selectedNominal.n} - ${selectedGame.nama}`;}
+function orderWA(){
+  const uid=document.getElementById('userId').value.trim();
+  const server=document.getElementById('server').value.trim();
+  const wa=document.getElementById('waPembeli').value.trim();
+  if(!uid){alert('Isi User ID dulu ya kak!');return;}
+  if(!wa){alert('Isi Nomor WhatsApp dulu ya kak!');return;}
+  const invoice='ABU'+Math.floor(10000+Math.random()*90000);
+  const pesan=`Halo Admin ABU4YOU STORE 😊%0A%0AInvoice: ${invoice}%0AGame: ${selectedGame.nama}%0ANominal: ${selectedNominal.n}%0AHarga: Rp ${selectedNominal.p.toLocaleString('id-ID')}%0AUser ID: ${uid}%0AServer: ${server||'-'}%0ANo WA Pembeli: ${wa}%0A%0AMau bayar sekarang kak, mohon diproses ya 🙏`;
+  window.open(`https://wa.me/6285707381136?text=${pesan}`,'_blank');
+}
+renderGame();renderNominal();
+</script>
+</body>
+</html>
